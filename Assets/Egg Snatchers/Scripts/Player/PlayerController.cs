@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour {
 
     [Header(" Settings ")]
     [SerializeField] private float moveSpeed;
+    [SerializeField] private float jumpSpeed;
     // Vertical speed
     private float ySpeed;
 
@@ -88,5 +89,10 @@ public class PlayerController : MonoBehaviour {
     private void Land() {
         playerState = PlayerState.Grounded;
         ySpeed = 0;
+    }
+
+    public void Jump() {
+        playerState = PlayerState.Air;
+        ySpeed = jumpSpeed;
     }
 }

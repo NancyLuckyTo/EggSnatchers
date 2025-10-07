@@ -1,19 +1,24 @@
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerController))]
 public class PlayerDetection : MonoBehaviour {
+    [Header(" Components")]
+    private PlayerController playerController;
+
     [Header(" Elements")]
     [SerializeField] private LayerMask groundMask;
+    [SerializeField] private LayerMask trampolineMask;
     [SerializeField] private BoxCollider boxCollider;
     [SerializeField] private CapsuleCollider capsuleCollider;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
-
+        playerController = GetComponent<PlayerController>();
     }
 
     // Update is called once per frame
     void Update() {
-
+        DetectTrampolines();
     }
 
     // public bool CanGoThere(Vector3 targetPosition) {
@@ -22,6 +27,16 @@ public class PlayerDetection : MonoBehaviour {
     //     // Check if the box collider is colliding with the ground
     //     return Physics.OverlapBox(center, boxCollider.bounds.extents / 2, Quaternion.identity, groundMask).Length <= 0;
     // }
+
+    private void DetectTrampolines() {
+        if (!IsGrounded()) {
+            return;
+        }
+
+        if (Physics.OverlapBox(boxCollider.transform.position, boxCollider.size / 2, Quaternion.identity, trampolineMask).Length > 0) {
+            playerController.Jump();
+        }
+    }
 
     public bool CanGoThere(Vector3 targetPosition) {
         Vector3 center = targetPosition + capsuleCollider.center;
