@@ -7,7 +7,6 @@ public class PlayerController : MonoBehaviour {
     [Header(" Components ")]
     [SerializeField] private PlayerDetection playerDetection;
     [Header(" Elements ")]
-    [SerializeField] private MobileJoystick joystick;
     [SerializeField] private BoxCollider groundDetector;
     [SerializeField] private LayerMask groundMask;
 
@@ -37,7 +36,7 @@ public class PlayerController : MonoBehaviour {
     // Move the player horizontally
     private void MoveHorizontal() {
         // 从摇杆获取归一化的移动向量（范围 [-1, 1]）
-        Vector2 moveVector = joystick.GetMoveVector();
+        Vector2 moveVector = InputManager.instance.GetMoveVector();
         // 记录水平速度的绝对值，用于动画系统判断是否在移动
         XSpeed = Mathf.Abs(moveVector.x);
 
