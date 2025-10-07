@@ -30,9 +30,10 @@ public class PlayerController : NetworkBehaviour {
     }
 
     void Update() {
-        // if (!IsOwner) {
-        //     return;
-        // }
+        // 保证动画正确同步
+        if (!IsOwner) {
+            return;
+        }
 
         MoveHorizontal();
         MoveVertical();
@@ -43,7 +44,7 @@ public class PlayerController : NetworkBehaviour {
         // 从摇杆获取归一化的移动向量（范围 [-1, 1]）
         Vector2 moveVector = InputManager.instance.GetMoveVector();
         // 记录水平速度的绝对值，用于动画系统判断是否在移动
-        XSpeed = Mathf.Abs(moveVector.x);
+        UpdateXSpeedRpc(Mathf.Abs(moveVector.x));
 
         ManageFacing(moveVector.x);
 
@@ -140,5 +141,10 @@ public class PlayerController : NetworkBehaviour {
         ySpeed = jumpSpeed;
 
         onJumpStarted?.Invoke();
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void UpdateXSpeedRpc(float xSpeed) {
+        XSpeed = xSpeed;
     }
 }

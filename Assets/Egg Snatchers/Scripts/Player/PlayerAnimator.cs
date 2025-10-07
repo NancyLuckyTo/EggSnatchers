@@ -1,11 +1,12 @@
 using UnityEngine;
+using Unity.Netcode;
 
 /// <summary>
 /// [RequireComponent]：确保该脚本所在的 GameObject 必须有 PlayerController 组件；
 /// 职责单一：只负责动画，不处理游戏逻辑；
 /// </summary>
 [RequireComponent(typeof(PlayerController))]
-public class PlayerAnimator : MonoBehaviour {
+public class PlayerAnimator : NetworkBehaviour {
     [Header(" Components ")]
     private PlayerController playerController;
 
@@ -35,7 +36,7 @@ public class PlayerAnimator : MonoBehaviour {
 
     // Update is called once per frame
     void Update() {
-        UpdateBlendTree();
+        UpdateBlendTreeRpc();
     }
 
     /// <summary>
@@ -43,7 +44,9 @@ public class PlayerAnimator : MonoBehaviour {
     /// 混合树参数：xSpeed 用于控制Idle\Walk\Sprint动画的过渡;
     /// 读取公开属性：playerController.XSpeed（范围 [0, 1]）;
     /// </summary>
-    private void UpdateBlendTree() {
+    [Rpc(SendTo.Everyone)]
+    private void UpdateBlendTreeRpc() {
+        Debug.Log("XSpeed is Updating: " + playerController.XSpeed);
         animator.SetFloat("xSpeed", playerController.XSpeed);
     }
 
