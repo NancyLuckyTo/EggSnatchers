@@ -1,22 +1,24 @@
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour {
+    enum PlayerState { Grounded, Air }
+    private PlayerState playerState;
     [Header(" Components ")]
     [SerializeField] private PlayerDetection playerDetection;
     [Header(" Elements ")]
     [SerializeField] private MobileJoystick joystick;
     [Header(" Settings ")]
     [SerializeField] private float moveSpeed;
+    // Vertical speed
+    private float ySpeed;
 
     void Start() {
-
+        playerState = PlayerState.Grounded;
     }
 
     void Update() {
         MoveHorizontal();
-        if (playerDetection.IsGrounded()) {
-            Debug.Log("Grounded");
-        }
+        MoveVertical();
     }
 
     // Move the player horizontally
@@ -31,5 +33,46 @@ public class PlayerController : MonoBehaviour {
         if (playerDetection.CanGoThere(targetPosition)) {
             transform.position = targetPosition;
         }
+    }
+
+    // Move the player vertically
+    private void MoveVertical() {
+        switch (playerState) {
+            case PlayerState.Grounded:
+                MoveVerticalGrounded();
+                break;
+            case PlayerState.Air:
+                MoveVerticalAir();
+                break;
+        }
+    }
+
+    private void MoveVerticalGrounded() {
+        if (!playerDetection.IsGrounded()) {
+            StartFalling();
+            return;
+        }
+    }
+
+    private void MoveVerticalAir() {
+        float targetY = transform.position.y + ySpeed * Time.deltaTime;
+        Vector3 targetPosition = transform.position.With(y: targetY);
+
+        transform.position = targetPosition;
+
+        ySpeed += Physics.gravity.y * Time.deltaTime;
+
+        if (playerDetection.IsGrounded()) {
+            Land();
+        }
+    }
+
+    private void StartFalling() {
+        playerState = PlayerState.Air;
+    }
+
+    private void Land() {
+        playerState = PlayerState.Grounded;
+        ySpeed = 0;
     }
 }
