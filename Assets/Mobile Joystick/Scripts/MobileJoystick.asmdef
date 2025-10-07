@@ -1,3 +1,6 @@
 {
-	"name": "MobileJoystick"
+	"name": "MobileJoystick",
+	"references": [
+		"Unity.InputSystem"
+	]
 }
