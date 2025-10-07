@@ -911,6 +911,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 649238841558265635}
+  - component: {fileID: 2524123433498803048}
   - component: {fileID: 7244027961794557176}
   m_Layer: 0
   m_Name: Thickman
@@ -937,6 +938,21 @@ Transform:
   - {fileID: 1684789227421427868}
   m_Father: {fileID: 383234983597074948}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &2524123433498803048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4994369773762607541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 931ff1436154a410d84358496ef55a6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OwnerNetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  TransitionStateInfoList: []
+  m_Animator: {fileID: 7244027961794557176}
 --- !u!95 &7244027961794557176
 Animator:
   serializedVersion: 7
