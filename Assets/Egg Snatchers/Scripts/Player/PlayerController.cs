@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class PlayerController : MonoBehaviour {
     enum PlayerState { Grounded, Air }
@@ -15,6 +16,14 @@ public class PlayerController : MonoBehaviour {
     [SerializeField] private float jumpSpeed;
     public float XSpeed { get; private set; }
     private float ySpeed;
+
+    // 观察者模式
+    // Action 类型：C# 委托，可以注册多个方法（订阅者）
+    // 事件命名规范：on + 动作名 + Started，清晰表达事件触发时机
+    [Header(" Actions ")]
+    public Action onJumpStarted;
+    public Action onFallStarted;
+    public Action onLandStarted;
 
     void Start() {
         playerState = PlayerState.Grounded;
@@ -103,17 +112,29 @@ public class PlayerController : MonoBehaviour {
         }
     }
 
+    /// <summary>
+    /// 触发时机：玩家从地面边缘走下悬崖；
+    /// ?.Invoke()：空安全调用，如果没有订阅者也不会报错；
+    /// 执行行顺序：先切换状态 → 再通知订阅者；
+    /// </summary>
     private void StartFalling() {
         playerState = PlayerState.Air;
+
+        // 事件传播：所有订阅 onFallStarted 的方法被调用
+        onFallStarted?.Invoke();
     }
 
     private void Land() {
         playerState = PlayerState.Grounded;
         ySpeed = 0;
+
+        onLandStarted?.Invoke();
     }
 
     public void Jump() {
         playerState = PlayerState.Air;
         ySpeed = jumpSpeed;
+
+        onJumpStarted?.Invoke();
     }
 }
