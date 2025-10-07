@@ -1,10 +1,11 @@
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour {
-
-    [Header("Elements")]
+    [Header(" Components ")]
+    [SerializeField] private PlayerDetection playerDetection;
+    [Header(" Elements ")]
     [SerializeField] private MobileJoystick joystick;
-    [Header("Settings")]
+    [Header(" Settings ")]
     [SerializeField] private float moveSpeed;
 
     void Start() {
@@ -13,6 +14,9 @@ public class PlayerController : MonoBehaviour {
 
     void Update() {
         MoveHorizontal();
+        if (playerDetection.IsGrounded()) {
+            Debug.Log("Grounded");
+        }
     }
 
     // Move the player horizontally
@@ -24,6 +28,8 @@ public class PlayerController : MonoBehaviour {
 
         Vector2 targetPosition = transform.position.With(x: targetX);
 
-        transform.position = targetPosition;
+        if (playerDetection.CanGoThere(targetPosition)) {
+            transform.position = targetPosition;
+        }
     }
 }

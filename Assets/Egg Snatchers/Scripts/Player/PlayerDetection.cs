@@ -1,16 +1,42 @@
 using UnityEngine;
 
-public class PlayerDetection : MonoBehaviour
-{
+public class PlayerDetection : MonoBehaviour {
+    [Header(" Elements")]
+    [SerializeField] private LayerMask groundMask;
+    [SerializeField] private BoxCollider boxCollider;
+    [SerializeField] private CapsuleCollider capsuleCollider;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
+    void Start() {
+
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        
+    void Update() {
+
+    }
+
+    // public bool CanGoThere(Vector3 targetPosition) {
+    //     // Calculate the center of the box collider
+    //     Vector3 center = targetPosition + boxCollider.center;
+    //     // Check if the box collider is colliding with the ground
+    //     return !(Physics.OverlapBox(center, boxCollider.bounds.extents / 2, Quaternion.identity, groundMask).Length > 0);
+    // }
+
+    public bool CanGoThere(Vector3 targetPosition) {
+        Vector3 center = targetPosition + capsuleCollider.center;
+
+        // Calculate the half height of the capsule collider, minus the radius
+        float halfHeight = (capsuleCollider.height / 2) - capsuleCollider.radius;
+        Vector3 offset = transform.up * halfHeight;
+        Vector3 point0 = center + offset;
+        Vector3 point1 = center - offset;
+
+        // Check if the capsule collider is colliding with the ground
+        return Physics.OverlapCapsule(point0, point1, capsuleCollider.radius, groundMask).Length < 1;
+    }
+
+    public bool IsGrounded() {
+        return Physics.OverlapBox(boxCollider.transform.position, boxCollider.size / 2, Quaternion.identity, groundMask).Length > 0;
     }
 }
