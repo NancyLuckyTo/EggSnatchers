@@ -7,6 +7,9 @@ public class PlayerController : MonoBehaviour {
     [SerializeField] private PlayerDetection playerDetection;
     [Header(" Elements ")]
     [SerializeField] private MobileJoystick joystick;
+    [SerializeField] private BoxCollider groundDetector;
+    [SerializeField] private LayerMask groundMask;
+
     [Header(" Settings ")]
     [SerializeField] private float moveSpeed;
     // Vertical speed
@@ -58,8 +61,19 @@ public class PlayerController : MonoBehaviour {
         float targetY = transform.position.y + ySpeed * Time.deltaTime;
         Vector3 targetPosition = transform.position.With(y: targetY);
 
-        transform.position = targetPosition;
+        // 触地时立刻将速度置零，否则与地面穿模
+        if (!playerDetection.CanGoThere(targetPosition)) {
+            Physics.Raycast(groundDetector.transform.position, Vector3.down, out RaycastHit hit, 1, groundMask);
+            if (hit.collider != null) {
+                // 如果检测到碰撞器，将玩家位置Y坐标设置为碰撞点的高度
+                targetPosition.y = hit.point.y;
+            }
+            transform.position = targetPosition;
+            Land();
+            return;
+        }
 
+        transform.position = targetPosition;
         ySpeed += Physics.gravity.y * Time.deltaTime;
 
         if (playerDetection.IsGrounded()) {

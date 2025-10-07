@@ -20,7 +20,7 @@ public class PlayerDetection : MonoBehaviour {
     //     // Calculate the center of the box collider
     //     Vector3 center = targetPosition + boxCollider.center;
     //     // Check if the box collider is colliding with the ground
-    //     return !(Physics.OverlapBox(center, boxCollider.bounds.extents / 2, Quaternion.identity, groundMask).Length > 0);
+    //     return Physics.OverlapBox(center, boxCollider.bounds.extents / 2, Quaternion.identity, groundMask).Length <= 0;
     // }
 
     public bool CanGoThere(Vector3 targetPosition) {
@@ -33,7 +33,7 @@ public class PlayerDetection : MonoBehaviour {
         Vector3 point1 = center - offset;
 
         // Check if the capsule collider is colliding with the ground
-        return Physics.OverlapCapsule(point0, point1, capsuleCollider.radius, groundMask).Length < 1;
+        return Physics.OverlapCapsule(point0, point1, capsuleCollider.radius, groundMask).Length <= 0;
     }
 
     public bool IsGrounded() {

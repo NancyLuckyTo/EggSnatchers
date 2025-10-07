@@ -8214,6 +8214,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   playerDetection: {fileID: 2097805379}
   joystick: {fileID: 803182403}
+  groundDetector: {fileID: 2031507438}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 64
   moveSpeed: 6
 --- !u!114 &2097805379
 MonoBehaviour:
