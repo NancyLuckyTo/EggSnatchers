@@ -34,7 +34,7 @@ public class PlayerController : MonoBehaviour {
 
         Vector2 targetPosition = transform.position.With(x: targetX);
 
-        if (playerDetection.CanGoThere(targetPosition)) {
+        if (playerDetection.CanGoThere(targetPosition, out Collider firstCollider)) {
             transform.position = targetPosition;
         }
     }
@@ -62,20 +62,23 @@ public class PlayerController : MonoBehaviour {
         float targetY = transform.position.y + ySpeed * Time.deltaTime;
         Vector3 targetPosition = transform.position.With(y: targetY);
 
-        // 触地时立刻将速度置零，否则与地面穿模
-        if (!playerDetection.CanGoThere(targetPosition)) {
-            Physics.Raycast(groundDetector.transform.position, Vector3.down, out RaycastHit hit, 1, groundMask);
-            if (hit.collider != null) {
+        // 触地时立刻将速度置零，否则角色与地面穿模
+        if (!playerDetection.CanGoThere(targetPosition, out Collider firstCollider)) {
+            float minY = firstCollider.ClosestPoint(transform.position).y;
+
+            if (firstCollider != null) {
                 // 如果检测到碰撞器，将玩家位置Y坐标设置为碰撞点的高度
-                targetPosition.y = hit.point.y;
+                targetPosition.y = minY;
+            } else {
+                float maxY = firstCollider.ClosestPoint(transform.position).y;
+                targetPosition.y = maxY - 2.4f;
+                ySpeed = 0;
             }
-            transform.position = targetPosition;
-            Land();
-            return;
+        } else {
+            ySpeed += Physics.gravity.y * Time.deltaTime;
         }
 
         transform.position = targetPosition;
-        ySpeed += Physics.gravity.y * Time.deltaTime;
 
         if (playerDetection.IsGrounded()) {
             Land();

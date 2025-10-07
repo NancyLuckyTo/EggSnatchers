@@ -38,7 +38,7 @@ public class PlayerDetection : MonoBehaviour {
         }
     }
 
-    public bool CanGoThere(Vector3 targetPosition) {
+    public bool CanGoThere(Vector3 targetPosition, out Collider firstCollider) {
         Vector3 center = targetPosition + capsuleCollider.center;
 
         // Calculate the half height of the capsule collider, minus the radius
@@ -47,8 +47,15 @@ public class PlayerDetection : MonoBehaviour {
         Vector3 point0 = center + offset;
         Vector3 point1 = center - offset;
 
-        // Check if the capsule collider is colliding with the ground
-        return Physics.OverlapCapsule(point0, point1, capsuleCollider.radius, groundMask).Length <= 0;
+        Collider[] colliders = Physics.OverlapCapsule(point0, point1, capsuleCollider.radius, groundMask);
+
+        if (colliders.Length > 0) {
+            firstCollider = colliders[0];
+        } else {
+            firstCollider = null;
+        }
+
+        return colliders.Length <= 0;
     }
 
     public bool IsGrounded() {
