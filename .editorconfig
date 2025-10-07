@@ -1,0 +1,43 @@
+# 表示这是根配置文件，EditorConfig 不会再向上级目录查找
+root = true
+
+[*.cs]
+# 缩进风格和大小
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+# 换行符风格
+end_of_line = crlf
+
+# 文件末尾处理
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# =================================================
+# 大括号换行风格 (Brace Style)
+# =================================================
+
+# 控制左大括号 { 是否另起一行。'none' 表示不另起一行（K&R 风格）
+# 例如：private void MyMethod() {
+csharp_new_line_before_open_brace = none
+
+# 控制 else/catch/finally 是否另起一行。'false' 表示不另起一行
+# 例如：} else {
+csharp_new_line_before_else = false
+csharp_new_line_before_catch = false
+csharp_new_line_before_finally = false
+
+# =================================================
+# 空格风格 (Spacing Style)
+# =================================================
+
+# 控制 if, for, while 等关键字后是否需要空格
+csharp_space_after_keywords_in_control_flow_statements = true
+
+# =================================================
+# 其他代码风格
+# =================================================
+
+# 推荐对所有 if, else, for, foreach, while 等语句使用大括号，即使是单行
+csharp_prefer_braces = true
