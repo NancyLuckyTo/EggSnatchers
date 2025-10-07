@@ -1,7 +1,8 @@
 using UnityEngine;
 using System;
+using Unity.Netcode;
 
-public class PlayerController : MonoBehaviour {
+public class PlayerController : NetworkBehaviour {
     enum PlayerState { Grounded, Air }
     private PlayerState playerState;
     [Header(" Components ")]
@@ -29,6 +30,10 @@ public class PlayerController : MonoBehaviour {
     }
 
     void Update() {
+        // if (!IsOwner) {
+        //     return;
+        // }
+
         MoveHorizontal();
         MoveVertical();
     }
