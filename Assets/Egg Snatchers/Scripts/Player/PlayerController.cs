@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour {
     [Header(" Settings ")]
     [SerializeField] private float moveSpeed;
     [SerializeField] private float jumpSpeed;
-    // Vertical speed
+    public float XSpeed { get; private set; }
     private float ySpeed;
 
     void Start() {
@@ -27,16 +27,31 @@ public class PlayerController : MonoBehaviour {
 
     // Move the player horizontally
     private void MoveHorizontal() {
+        // 从摇杆获取归一化的移动向量（范围 [-1, 1]）
         Vector2 moveVector = joystick.GetMoveVector();
+        // 记录水平速度的绝对值，用于动画系统判断是否在移动
+        XSpeed = Mathf.Abs(moveVector.x);
+
+        ManageFacing(moveVector.x);
+
+        // 将归一化向量转换为实际移动速度
         moveVector.x *= moveSpeed;
-
+        // 计算目标位置，物理公式：位置 = 初始位置 + 速度 × 时间
         float targetX = transform.position.x + moveVector.x * Time.deltaTime;
-
+        // 创建目标位置，只修改X坐标
         Vector2 targetPosition = transform.position.With(x: targetX);
-
+        // 碰撞预防：先检查目标位置是否可达
         if (playerDetection.CanGoThere(targetPosition, out Collider firstCollider)) {
             transform.position = targetPosition;
         }
+    }
+
+    private void ManageFacing(float xSpeed) {
+        // 如果 xSpeed != 0：根据移动方向设置朝向（Mathf.Sign 返回 1 或 -1）
+        // 如果 xSpeed == 0：待机状态，保持当前朝向（transform.localScale.x）
+        float facing = xSpeed != 0 ? Mathf.Sign(xSpeed) : transform.localScale.x;
+        // 通过缩放X轴实现翻转（1为右，-1为左）
+        transform.localScale = transform.localScale.With(x: facing);
     }
 
     // Move the player vertically
@@ -51,6 +66,7 @@ public class PlayerController : MonoBehaviour {
         }
     }
 
+    // 地面状态处理
     private void MoveVerticalGrounded() {
         if (!playerDetection.IsGrounded()) {
             StartFalling();
@@ -59,10 +75,11 @@ public class PlayerController : MonoBehaviour {
     }
 
     private void MoveVerticalAir() {
+        // 计算基于当前垂直速度的目标Y坐标
         float targetY = transform.position.y + ySpeed * Time.deltaTime;
         Vector3 targetPosition = transform.position.With(y: targetY);
 
-        // 触地时立刻将速度置零，否则角色与地面穿模
+        // 避免玩家悬浮或陷入地面
         if (!playerDetection.CanGoThere(targetPosition, out Collider firstCollider)) {
             float minY = firstCollider.ClosestPoint(transform.position).y;
 
@@ -75,6 +92,7 @@ public class PlayerController : MonoBehaviour {
                 ySpeed = 0;
             }
         } else {
+            // 如果没有碰撞，持续应用重力加速度
             ySpeed += Physics.gravity.y * Time.deltaTime;
         }
 
