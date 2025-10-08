@@ -1277,6 +1277,7 @@ GameObject:
   - component: {fileID: 5460081823508715083}
   - component: {fileID: 3275806530897215533}
   - component: {fileID: 7561100408515559450}
+  - component: {fileID: 4264584079504331236}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1404,6 +1405,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d02c764e205d4433398b41ad6281d5f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDetection
+  ShowTopMostFoldoutHeaderGroup: 1
   groundMask:
     serializedVersion: 2
     m_Bits: 64
@@ -1452,6 +1454,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   ShowTopMostFoldoutHeaderGroup: 1
   animator: {fileID: 7244027961794557176}
+--- !u!114 &4264584079504331236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7363143386618387023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f06ed44104541fdb7eb2b18c11b694, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFill
 --- !u!1 &7434379566052320544
 GameObject:
   m_ObjectHideFlags: 0
