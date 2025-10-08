@@ -1,7 +1,8 @@
 using UnityEngine;
+using Unity.Netcode;
 
 [RequireComponent(typeof(PlayerController))]
-public class PlayerDetection : MonoBehaviour {
+public class PlayerDetection : NetworkBehaviour {
     [Header(" Components")]
     private PlayerController playerController;
 
@@ -21,7 +22,7 @@ public class PlayerDetection : MonoBehaviour {
     void Update() {
         DetectTrampolines();
 
-        if (!IsHoldingEgg) {
+        if (IsServer) {
             DetectEggs();
         }
     }
@@ -37,6 +38,10 @@ public class PlayerDetection : MonoBehaviour {
     }
 
     private void DetectEggs() {
+        if (IsHoldingEgg) {
+            return;
+        }
+
         Collider[] detectedEggs = DetectColliders(transform.position, eggMask, out Collider egg);
 
         if (egg == null) {

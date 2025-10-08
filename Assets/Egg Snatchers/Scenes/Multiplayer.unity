@@ -1442,9 +1442,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -2066095972366888701, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 4118887491
+      objectReference: {fileID: 0}
+    - target: {fileID: -2066095972366888701, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2066095972366888701, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3371712986
+      objectReference: {fileID: 0}
+    - target: {fileID: -1237584086356859647, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
+      propertyPath: AuthorityMode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1413599396287923379, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.18
+      value: 2.76
       objectReference: {fileID: 0}
     - target: {fileID: 1413599396287923379, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
       propertyPath: m_LocalPosition.y
