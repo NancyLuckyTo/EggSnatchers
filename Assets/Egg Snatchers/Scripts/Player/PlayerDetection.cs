@@ -1,5 +1,6 @@
 using UnityEngine;
 using Unity.Netcode;
+using System.Collections;
 
 [RequireComponent(typeof(PlayerController))]
 public class PlayerDetection : NetworkBehaviour {
@@ -13,15 +14,19 @@ public class PlayerDetection : NetworkBehaviour {
     [SerializeField] private BoxCollider boxCollider;
     [SerializeField] private CapsuleCollider capsuleCollider;
 
+    [Header(" Settings")]
+    private bool canStealEgg; // 控制偷蛋冷却时间
     public bool IsHoldingEgg { get; private set; }
 
     void Start() {
+        canStealEgg = true;
         playerController = GetComponent<PlayerController>();
     }
 
     void Update() {
         DetectTrampolines();
 
+        // 仅服务器执行检测逻辑
         if (IsServer) {
             DetectEggs();
         }
@@ -38,7 +43,7 @@ public class PlayerDetection : NetworkBehaviour {
     }
 
     private void DetectEggs() {
-        if (IsHoldingEgg) {
+        if (!canStealEgg || IsHoldingEgg) {
             return;
         }
 
@@ -48,7 +53,39 @@ public class PlayerDetection : NetworkBehaviour {
             return;
         }
 
+        // 无父物体：地上蛋，直接捡取
+        // 有父物体且是玩家：从其他玩家偷取
+        if (egg.transform.parent == null) {
+            GrabEgg(egg);
+        } else if (egg.transform.parent.TryGetComponent(out PlayerDetection playerDetection)) {
+            StealEggFrom(playerDetection, egg);
+        }
+    }
+
+    /// <summary>
+    /// 偷取流程：1. 自己捡起蛋；2. 让其他玩家丢弃蛋；
+    /// </summary>
+    /// <param name="otherPlayerDetection">其他玩家的检测组件</param>
+    /// <param name="egg">蛋的碰撞器</param>
+    private void StealEggFrom(PlayerDetection otherPlayerDetection, Collider egg) {
         GrabEgg(egg);
+        otherPlayerDetection.LoseEgg();
+    }
+
+    /// <summary>
+    /// 丢失蛋后进入1秒冷却时间，防止立即重新偷取
+    /// </summary>
+    private void LoseEgg() {
+        IsHoldingEgg = false;
+        canStealEgg = false;
+
+        StartCoroutine(LoseEggCoroutine());
+    }
+
+    IEnumerator LoseEggCoroutine() {
+        // 协程使用：WaitForSecondsRealtime 确保不受游戏暂停影响
+        yield return new WaitForSecondsRealtime(1);
+        canStealEgg = true;
     }
 
     private void GrabEgg(Collider egg) {
@@ -63,6 +100,13 @@ public class PlayerDetection : NetworkBehaviour {
         return detectedColliders.Length <= 0;
     }
 
+    /// <summary>
+    /// 通用方法，可检测任意位置和层级的碰撞体
+    /// </summary>
+    /// <param name="position">检测位置</param>
+    /// <param name="mask">检测层级</param>
+    /// <param name="firstCollider">检测到的第一个碰撞体</param>
+    /// <returns>检测到的碰撞体</returns>
     private Collider[] DetectColliders(Vector3 position, LayerMask mask, out Collider firstCollider) {
         Vector3 center = position + capsuleCollider.center;
 

@@ -11,7 +11,6 @@ public class CameraManager : NetworkBehaviour {
     private List<PlayerController> playerControllers = new List<PlayerController>();
 
     private void Start() {
-
         NetworkManager.OnServerStarted += ServerStartedCallback;
     }
 

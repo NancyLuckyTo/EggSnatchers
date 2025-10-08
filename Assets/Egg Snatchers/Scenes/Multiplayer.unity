@@ -1446,18 +1446,6 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 4118887491
       objectReference: {fileID: 0}
-    - target: {fileID: -2066095972366888701, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
-      propertyPath: SceneMigrationSynchronization
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -2066095972366888701, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
-      propertyPath: InScenePlacedSourceGlobalObjectIdHash
-      value: 3371712986
-      objectReference: {fileID: 0}
-    - target: {fileID: -1237584086356859647, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
-      propertyPath: AuthorityMode
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1413599396287923379, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.76
@@ -1497,6 +1485,10 @@ PrefabInstance:
     - target: {fileID: 1413599396287923379, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719242324037352355, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
+      propertyPath: m_Radius
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7428631447258575867, guid: 18f65152a210049b4b5df2adc25c8485, type: 3}
       propertyPath: m_Name
