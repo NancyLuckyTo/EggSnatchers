@@ -46,7 +46,6 @@ public class PlayerAnimator : NetworkBehaviour {
     /// </summary>
     [Rpc(SendTo.Everyone)]
     private void UpdateBlendTreeRpc() {
-        Debug.Log("XSpeed is Updating: " + playerController.XSpeed);
         animator.SetFloat("xSpeed", playerController.XSpeed);
     }
 
