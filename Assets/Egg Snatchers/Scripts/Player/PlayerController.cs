@@ -31,7 +31,7 @@ public class PlayerController : NetworkBehaviour {
 
     void Update() {
         // 保证动画正确同步
-        if (!IsOwner) {
+        if (!IsOwner || !GameManager.instance.IsGameState()) {
             return;
         }
 
