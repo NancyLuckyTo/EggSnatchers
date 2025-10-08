@@ -8,25 +8,23 @@ public class PlayerDetection : MonoBehaviour {
     [Header(" Elements")]
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private LayerMask trampolineMask;
+    [SerializeField] private LayerMask eggMask;
     [SerializeField] private BoxCollider boxCollider;
     [SerializeField] private CapsuleCollider capsuleCollider;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public bool IsHoldingEgg { get; private set; }
+
     void Start() {
         playerController = GetComponent<PlayerController>();
     }
 
-    // Update is called once per frame
     void Update() {
         DetectTrampolines();
-    }
 
-    // public bool CanGoThere(Vector3 targetPosition) {
-    //     // Calculate the center of the box collider
-    //     Vector3 center = targetPosition + boxCollider.center;
-    //     // Check if the box collider is colliding with the ground
-    //     return Physics.OverlapBox(center, boxCollider.bounds.extents / 2, Quaternion.identity, groundMask).Length <= 0;
-    // }
+        if (!IsHoldingEgg) {
+            DetectEggs();
+        }
+    }
 
     private void DetectTrampolines() {
         if (!IsGrounded()) {
@@ -38,8 +36,30 @@ public class PlayerDetection : MonoBehaviour {
         }
     }
 
+    private void DetectEggs() {
+        Collider[] detectedEggs = DetectColliders(transform.position, eggMask, out Collider egg);
+
+        if (egg == null) {
+            return;
+        }
+
+        GrabEgg(egg);
+    }
+
+    private void GrabEgg(Collider egg) {
+        egg.transform.SetParent(transform);
+        egg.transform.localPosition = Vector3.up * 3.5f;
+
+        IsHoldingEgg = true;
+    }
+
     public bool CanGoThere(Vector3 targetPosition, out Collider firstCollider) {
-        Vector3 center = targetPosition + capsuleCollider.center;
+        Collider[] detectedColliders = DetectColliders(targetPosition, groundMask, out firstCollider);
+        return detectedColliders.Length <= 0;
+    }
+
+    private Collider[] DetectColliders(Vector3 position, LayerMask mask, out Collider firstCollider) {
+        Vector3 center = position + capsuleCollider.center;
 
         // Calculate the half height of the capsule collider, minus the radius
         float halfHeight = (capsuleCollider.height / 2) - capsuleCollider.radius;
@@ -47,7 +67,7 @@ public class PlayerDetection : MonoBehaviour {
         Vector3 point0 = center + offset;
         Vector3 point1 = center - offset;
 
-        Collider[] colliders = Physics.OverlapCapsule(point0, point1, capsuleCollider.radius, groundMask);
+        Collider[] colliders = Physics.OverlapCapsule(point0, point1, capsuleCollider.radius, mask);
 
         if (colliders.Length > 0) {
             firstCollider = colliders[0];
@@ -55,7 +75,7 @@ public class PlayerDetection : MonoBehaviour {
             firstCollider = null;
         }
 
-        return colliders.Length <= 0;
+        return colliders;
     }
 
     public bool IsGrounded() {

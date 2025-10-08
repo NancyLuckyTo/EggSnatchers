@@ -1293,7 +1293,7 @@ Transform:
   m_GameObject: {fileID: 7363143386618387023}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 23.84, y: 1.7, z: 0}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1410,6 +1410,9 @@ MonoBehaviour:
   trampolineMask:
     serializedVersion: 2
     m_Bits: 128
+  eggMask:
+    serializedVersion: 2
+    m_Bits: 256
   boxCollider: {fileID: 3600211738785530857}
   capsuleCollider: {fileID: 3275806530897215533}
 --- !u!136 &3275806530897215533
@@ -1447,6 +1450,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f225b7aee36c4ffb913e4cba291f52e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
   animator: {fileID: 7244027961794557176}
 --- !u!1 &7434379566052320544
 GameObject:
