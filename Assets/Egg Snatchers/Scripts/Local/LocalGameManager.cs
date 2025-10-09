@@ -11,7 +11,7 @@ public class LocalGameManager : MonoBehaviour {
     private LocalGameState localGameState;
 
     private void Awake() {
-        localGameState = LocalGameState.Menu;
+        SetGameState(LocalGameState.Menu);
 
         if (instance == null) {
             instance = this;
@@ -39,6 +39,11 @@ public class LocalGameManager : MonoBehaviour {
         utp.SetConnectionData(NetworkUtilities.GetLocalIPv4(), 7777);
 
         NetworkManager.Singleton.StartHost();
+    }
+
+    public void BackFromWaitingCallback() {
+        SetGameState(LocalGameState.Menu);
+        NetworkManager.Singleton.Shutdown();
     }
 }
 
