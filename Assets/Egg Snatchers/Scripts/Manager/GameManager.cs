@@ -29,8 +29,8 @@ public class GameManager : NetworkBehaviour {
         PlayerFillManager.onPlayerEmpty += PlayerEmptyCallback;
     }
 
-    public override void OnDestroy() {
-        base.OnDestroy();
+    public override void OnNetworkDespawn() {
+        base.OnNetworkDespawn();
 
         NetworkManager.OnClientConnectedCallback -= ClientConnectedCallback;
         PlayerFillManager.onPlayerEmpty -= PlayerEmptyCallback;

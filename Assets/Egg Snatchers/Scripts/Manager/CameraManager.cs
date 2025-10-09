@@ -25,12 +25,16 @@ public class CameraManager : NetworkBehaviour {
         NetworkManager.OnClientConnectedCallback += ClientConnectedCallback;
     }
 
-    public override void OnDestroy() {
-        base.OnDestroy();
+
+    public override void OnNetworkDespawn() {
+        base.OnNetworkDespawn();
+
         if (!IsServer) {
             return;
         }
+
         NetworkManager.OnClientConnectedCallback -= ClientConnectedCallback;
+        NetworkManager.OnServerStarted -= ServerStartedCallback;
     }
 
     /// <summary>
