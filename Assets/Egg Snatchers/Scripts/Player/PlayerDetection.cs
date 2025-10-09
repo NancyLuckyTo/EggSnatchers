@@ -2,10 +2,11 @@ using UnityEngine;
 using Unity.Netcode;
 using System.Collections;
 
-[RequireComponent(typeof(PlayerController))]
+[RequireComponent(typeof(PlayerController), typeof(PlayerRenderer))]
 public class PlayerDetection : NetworkBehaviour {
     [Header(" Components")]
     private PlayerController playerController;
+    private PlayerRenderer playerRenderer;
 
     [Header(" Elements")]
     [SerializeField] private LayerMask groundMask;
@@ -22,6 +23,7 @@ public class PlayerDetection : NetworkBehaviour {
     void Start() {
         canStealEgg = true;
         playerController = GetComponent<PlayerController>();
+        playerRenderer = GetComponent<PlayerRenderer>();
     }
 
     void Update() {
@@ -74,6 +76,7 @@ public class PlayerDetection : NetworkBehaviour {
                 playerController.SpeedUp();
                 break;
             case Powerup.Type.Invisibility:
+                playerRenderer.Hide();
                 break;
         }
     }

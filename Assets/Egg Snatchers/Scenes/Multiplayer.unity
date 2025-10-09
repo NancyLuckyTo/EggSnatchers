@@ -3395,7 +3395,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerupManager
   ShowTopMostFoldoutHeaderGroup: 1
   powerups:
-  - {fileID: 5460081131292340951, guid: 18dcaa36074db406d85d1f0af9549261, type: 3}
+  - {fileID: 5460081131292340951, guid: bf17f829b1caf45c0a160e2e17b2508a, type: 3}
   spawnPositions:
   - {fileID: 854320265}
   - {fileID: 2140778110}
