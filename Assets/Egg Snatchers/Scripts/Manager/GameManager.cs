@@ -11,7 +11,7 @@ public class GameManager : NetworkBehaviour {
 
     public GameState gameState;
 
-    private void Awake() {
+    private void Start() {
         SetGameState(GameState.Waiting);
 
         if (instance == null) {
@@ -19,9 +19,7 @@ public class GameManager : NetworkBehaviour {
         } else {
             Destroy(gameObject);
         }
-    }
 
-    private void Start() {
         // 监听事件：每当有新客户端连接时触发回调
         // 网络生命周期：在Start中注册，确保网络管理器已初始化
         NetworkManager.OnClientConnectedCallback += ClientConnectedCallback;
