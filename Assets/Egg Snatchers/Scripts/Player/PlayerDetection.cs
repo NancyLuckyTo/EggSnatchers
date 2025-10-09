@@ -24,6 +24,10 @@ public class PlayerDetection : NetworkBehaviour {
     }
 
     void Update() {
+        if (!GameManager.instance.IsGameState()) {
+            return;
+        }
+
         DetectTrampolines();
 
         // 仅服务器执行检测逻辑

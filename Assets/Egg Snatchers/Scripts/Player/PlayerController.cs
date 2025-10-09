@@ -31,12 +31,17 @@ public class PlayerController : NetworkBehaviour {
 
     void Update() {
         // 保证动画正确同步
-        if (!IsOwner || !GameManager.instance.IsGameState()) {
+        if (!IsOwner) {
+            return;
+        }
+
+        MoveVertical();
+
+        if (!GameManager.instance.IsGameState()) {
             return;
         }
 
         MoveHorizontal();
-        MoveVertical();
     }
 
     // Move the player horizontally
