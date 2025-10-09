@@ -13,7 +13,7 @@ public class PowerupManager : NetworkBehaviour, IGameStateListener {
             return;
         }
 
-        if (gameState != GameState.Game) {
+        if (gameState == GameState.Game) {
             StartSpawningPowerups();
         } else {
             StopSpawningPowerups();
@@ -21,6 +21,7 @@ public class PowerupManager : NetworkBehaviour, IGameStateListener {
     }
 
     private void StartSpawningPowerups() {
+        Debug.Log("Me?");
         StartCoroutine(SpawnPowerupsCoroutine());
     }
 

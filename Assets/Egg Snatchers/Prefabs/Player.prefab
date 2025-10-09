@@ -1314,7 +1314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 769320078
+  GlobalObjectIdHash: 1816466373
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -1391,7 +1391,7 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  moveSpeed: 6
+  maxMoveSpeed: 6
   jumpSpeed: 40
 --- !u!114 &5460081823508715083
 MonoBehaviour:
@@ -1412,6 +1412,9 @@ MonoBehaviour:
   trampolineMask:
     serializedVersion: 2
     m_Bits: 128
+  powerupMask:
+    serializedVersion: 2
+    m_Bits: 512
   eggMask:
     serializedVersion: 2
     m_Bits: 256
