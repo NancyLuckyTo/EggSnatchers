@@ -4,7 +4,7 @@ using Unity.Netcode;
 [RequireComponent(typeof(NetworkObject))]
 public class PlayerFillManager : NetworkBehaviour, IGameStateListener {
     [Header(" Elements ")]
-    private PlayerFill[] playerFills;
+    private PlayerFill[] playerFills; // 存储所有玩家的 PlayerFill 组件引用
     private bool canUpdatePlayers;
 
     [Header(" Settings ")]
@@ -15,7 +15,7 @@ public class PlayerFillManager : NetworkBehaviour, IGameStateListener {
             return;
         }
 
-        UpdatePlayersRpc();
+        UpdatePlayersRpc(); // 每帧都调用 RPC 是昂贵的操作，可能需要优化（如使用 NetworkVariable 或降低更新频率）
     }
 
     private void StartUpdatingPlayers() {
@@ -23,6 +23,7 @@ public class PlayerFillManager : NetworkBehaviour, IGameStateListener {
     }
 
     private void StorePlayers() {
+        // 查找所有玩家：在场景中找到所有 PlayerFill 组件
         playerFills = FindObjectsByType<PlayerFill>(FindObjectsSortMode.None);
     }
 

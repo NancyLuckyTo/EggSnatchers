@@ -7106,7 +7106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFillManager
   ShowTopMostFoldoutHeaderGroup: 1
-  fillStep: 0.001
+  fillStep: 0.0001
 --- !u!1001 &1705983704
 PrefabInstance:
   m_ObjectHideFlags: 0

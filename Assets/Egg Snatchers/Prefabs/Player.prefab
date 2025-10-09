@@ -1314,7 +1314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1816466373
+  GlobalObjectIdHash: 769320078
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -1466,6 +1466,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60f06ed44104541fdb7eb2b18c11b694, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFill
+  renderers:
+  - {fileID: 3513703626974902504}
+  - {fileID: 8173311640908888501}
 --- !u!1 &7434379566052320544
 GameObject:
   m_ObjectHideFlags: 0
