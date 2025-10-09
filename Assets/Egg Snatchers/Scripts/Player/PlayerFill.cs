@@ -24,7 +24,7 @@ public class PlayerFill : MonoBehaviour {
 
     }
 
-    public void UpdateFill(float fillStep) {
+    public bool UpdateFill(float fillStep) {
         if (playerDetection.IsHoldingEgg) {
             fillAmount += fillStep; // 持有鸡蛋：增加填充
         } else {
@@ -33,6 +33,8 @@ public class PlayerFill : MonoBehaviour {
 
         fillAmount = Mathf.Clamp01(fillAmount);
         UpdateRenderers();
+
+        return fillAmount <= 0;
     }
 
     public void UpdateRenderers() {

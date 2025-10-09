@@ -1,5 +1,6 @@
 using UnityEngine;
 using Unity.Netcode;
+using System;
 
 [RequireComponent(typeof(NetworkObject))]
 public class PlayerFillManager : NetworkBehaviour, IGameStateListener {
@@ -10,12 +11,15 @@ public class PlayerFillManager : NetworkBehaviour, IGameStateListener {
     [Header(" Settings ")]
     [SerializeField] private float fillStep;
 
+    [Header(" Actions ")]
+    public static Action<ulong> onPlayerEmpty;
+
     void Update() {
         if (!canUpdatePlayers) {
             return;
         }
 
-        UpdatePlayersRpc(); // 每帧都调用 RPC 是昂贵的操作，可能需要优化（如使用 NetworkVariable 或降低更新频率）
+        UpdatePlayersRpc(fillStep); // 每帧都调用 RPC 是昂贵的操作，可能需要优化（如使用 NetworkVariable 或降低更新频率）
     }
 
     private void StartUpdatingPlayers() {
@@ -28,14 +32,26 @@ public class PlayerFillManager : NetworkBehaviour, IGameStateListener {
     }
 
     [Rpc(SendTo.Everyone)]
-    private void UpdatePlayersRpc() {
+    private void UpdatePlayersRpc(float fillStep) {
         if (playerFills == null || playerFills.Length < 2) {
             StorePlayers();
         }
 
         foreach (PlayerFill playerFill in playerFills) {
-            playerFill.UpdateFill(fillStep);
+            if (playerFill.UpdateFill(fillStep)) {
+                PlayerIsEmpty(playerFill);
+            }
         }
+    }
+
+    private void PlayerIsEmpty(PlayerFill playerFill) {
+        canUpdatePlayers = false;
+
+        if (!IsServer) {
+            return;
+        }
+
+        onPlayerEmpty?.Invoke(playerFill.GetComponent<NetworkObject>().OwnerClientId);
     }
 
     public void GameStateChangedCallback(GameState gameState) {

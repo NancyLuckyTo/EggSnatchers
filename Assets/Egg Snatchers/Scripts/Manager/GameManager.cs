@@ -25,6 +25,15 @@ public class GameManager : NetworkBehaviour {
         // 监听事件：每当有新客户端连接时触发回调
         // 网络生命周期：在Start中注册，确保网络管理器已初始化
         NetworkManager.OnClientConnectedCallback += ClientConnectedCallback;
+
+        PlayerFillManager.onPlayerEmpty += PlayerEmptyCallback;
+    }
+
+    public override void OnDestroy() {
+        base.OnDestroy();
+
+        NetworkManager.OnClientConnectedCallback -= ClientConnectedCallback;
+        PlayerFillManager.onPlayerEmpty -= PlayerEmptyCallback;
     }
 
     private void ClientConnectedCallback(ulong clientId) {
@@ -44,6 +53,25 @@ public class GameManager : NetworkBehaviour {
         SetGameState(GameState.Game);
     }
 
+    private void PlayerEmptyCallback(ulong losingPlayerId) {
+        if (gameState != GameState.Game) {
+            return;
+        }
+
+        GameEndedRpc(losingPlayerId);
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void GameEndedRpc(ulong losingPlayerId) {
+        ulong localPlayerId = NetworkManager.SpawnManager.GetLocalPlayerObject().OwnerClientId;
+
+        if (losingPlayerId == localPlayerId) {
+            SetGameState(GameState.Lose);
+        } else {
+            SetGameState(GameState.Win);
+        }
+    }
+
     public void SetGameState(GameState gameState) {
         this.gameState = gameState;
 
@@ -60,6 +88,8 @@ public class GameManager : NetworkBehaviour {
         foreach (IGameStateListener gameStateListener in gameStateListeners) {
             gameStateListener.GameStateChangedCallback(gameState);
         }
+
+        Debug.Log("New Game State: " + gameState);
     }
 
     public bool IsGameState() {
