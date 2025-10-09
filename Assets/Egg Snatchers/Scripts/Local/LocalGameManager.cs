@@ -1,0 +1,47 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using Unity.Netcode;
+using Unity.Netcode.Transports.UTP;
+
+public enum LocalGameState { Menu, Waiting, Scanning, Joining }
+
+public class LocalGameManager : MonoBehaviour {
+    public static LocalGameManager instance;
+    private LocalGameState localGameState;
+
+    private void Awake() {
+        localGameState = LocalGameState.Menu;
+
+        if (instance == null) {
+            instance = this;
+        } else {
+            Destroy(gameObject);
+        }
+    }
+
+    public void SetGameState(LocalGameState localGameState) {
+        this.localGameState = localGameState;
+
+        IEnumerable<ILocalGameStateListener> localGameStateListeners =
+            FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None)
+            .OfType<ILocalGameStateListener>();
+
+        foreach (ILocalGameStateListener localGameStateListener in localGameStateListeners) {
+            localGameStateListener.LocalGameStateChangedCallback(localGameState);
+        }
+    }
+
+    public void CreateButtonCallback() {
+        SetGameState(LocalGameState.Waiting);
+
+        UnityTransport utp = NetworkManager.Singleton.GetComponent<UnityTransport>();
+        utp.SetConnectionData(NetworkUtilities.GetLocalIPv4(), 7777);
+
+        NetworkManager.Singleton.StartHost();
+    }
+}
+
+public interface ILocalGameStateListener {
+    void LocalGameStateChangedCallback(LocalGameState localGameState);
+}
