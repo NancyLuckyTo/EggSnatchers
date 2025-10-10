@@ -3,14 +3,26 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class IPScanner : MonoBehaviour, ILocalGameStateListener {
+    [Header(" Elements ")]
+    [SerializeField] private IPButton ipButtonPrefab;
+    [SerializeField] private Transform ipButtonParent;
+
+    [Header(" Settings ")]
     private List<Ping> pings = new List<Ping>();
+    private float timer;
 
     private void Scan() {
+        StopAllCoroutines();
+
+        // 重置计时器和 ping 列表
+        timer = 0;
         pings.Clear();
 
+        // 取本机 IP 和子网掩码
         string localIp = NetworkUtilities.GetLocalIPv4();
         string subnetMask = NetworkUtilities.GetSubnetMask(localIp);
 
+        // 同时创建所有 IP 的 Ping 对象
         List<string> ipAddresses = NetworkUtilities.GetIPRange(localIp, subnetMask);
 
         Debug.Log("Scanning Network");
@@ -41,12 +53,31 @@ public class IPScanner : MonoBehaviour, ILocalGameStateListener {
                 }
             }
 
+            timer += Time.deltaTime;
+
+            if (timer >= 10) {
+                allDone = true;
+                Debug.Log("Timeout");
+            }
+
             yield return null;
         }
+
+        Debug.Log("Scan Completed.");
     }
 
     private void IPFound(string ip) {
-        Debug.Log(ip);
+        for (int i = 0; i < ipButtonParent.childCount; i++) {
+            IPButton childButton = ipButtonParent.GetChild(i).GetComponent<IPButton>();
+
+            // 检查该 IP 是否已经创建了按钮（去重）
+            if (childButton.IP == ip) {
+                return;
+            }
+        }
+
+        IPButton button = Instantiate(ipButtonPrefab, ipButtonParent);
+        button.Configure(ip);
     }
 
     public void LocalGameStateChangedCallback(LocalGameState localGameState) {
