@@ -10,6 +10,8 @@ public class LocalGameManager : MonoBehaviour {
     public static LocalGameManager instance;
     private LocalGameState localGameState;
 
+    private bool isServer;
+
     private void Awake() {
         if (instance == null) {
             instance = this;
@@ -22,14 +24,13 @@ public class LocalGameManager : MonoBehaviour {
 
     private void OnDestroy() {
         IPButton.onClicked -= IPButtonClickedCallback;
-    }
-
-    private void IPButtonClickedCallback(string ip) {
-        UnityTransport utp = NetworkManager.Singleton.GetComponent<UnityTransport>();
-        utp.SetConnectionData(ip, 7777);
+        if (NetworkManager.Singleton != null) {
+            NetworkManager.Singleton.OnClientConnectedCallback -= ClientConnectedCallback;
+        }
     }
 
     private void Start() {
+        NetworkManager.Singleton.OnClientConnectedCallback += ClientConnectedCallback;
         SetGameState(LocalGameState.Menu);
     }
 
@@ -52,6 +53,8 @@ public class LocalGameManager : MonoBehaviour {
         utp.SetConnectionData(NetworkUtilities.GetLocalIPv4(), 7777);
 
         NetworkManager.Singleton.StartHost();
+
+        isServer = true;
     }
 
     public void BackFromWaitingCallback() {
@@ -66,6 +69,32 @@ public class LocalGameManager : MonoBehaviour {
 
     public void BackFromNetworkScanCallback() {
         SetGameState(LocalGameState.Menu);
+    }
+
+    public void JoinAfterIPSelectedCallback() {
+        SetGameState(LocalGameState.Joining);
+        NetworkManager.Singleton.StartClient();
+    }
+
+    private void IPButtonClickedCallback(string ip) {
+        UnityTransport utp = NetworkManager.Singleton.GetComponent<UnityTransport>();
+        utp.SetConnectionData(ip, 7777);
+    }
+
+    private void ClientConnectedCallback(ulong clientId) {
+        if (!isServer) {
+            return;
+        }
+
+        int playerCount = NetworkManager.Singleton.ConnectedClients.Count;
+
+        if (playerCount == 2) {
+            StartGame();
+        }
+    }
+
+    private void StartGame() {
+        NetworkManager.Singleton.SceneManager.LoadScene("Multiplayer", UnityEngine.SceneManagement.LoadSceneMode.Single);
     }
 }
 
