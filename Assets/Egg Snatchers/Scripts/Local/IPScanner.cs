@@ -11,7 +11,7 @@ public class IPScanner : MonoBehaviour, ILocalGameStateListener {
     private List<Ping> pings = new List<Ping>();
     private float timer;
 
-    private void Scan() {
+    public void Scan() {
         StopAllCoroutines();
 
         // 重置计时器和 ping 列表

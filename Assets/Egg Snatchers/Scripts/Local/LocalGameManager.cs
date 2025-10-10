@@ -16,6 +16,17 @@ public class LocalGameManager : MonoBehaviour {
         } else {
             Destroy(gameObject);
         }
+
+        IPButton.onClicked += IPButtonClickedCallback;
+    }
+
+    private void OnDestroy() {
+        IPButton.onClicked -= IPButtonClickedCallback;
+    }
+
+    private void IPButtonClickedCallback(string ip) {
+        UnityTransport utp = NetworkManager.Singleton.GetComponent<UnityTransport>();
+        utp.SetConnectionData(ip, 7777);
     }
 
     private void Start() {
