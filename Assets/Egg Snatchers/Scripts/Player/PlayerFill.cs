@@ -13,10 +13,10 @@ public class PlayerFill : MonoBehaviour {
 
     private void Awake() {
         playerDetection = GetComponent<PlayerDetection>();
+        fillAmount = 1; // 必须在 Awake 中初始化，确保在网络RPC调用前就已设置
     }
 
     void Start() {
-        fillAmount = 1; // 初始填充值为满（1）
         UpdateRenderers();
     }
 
