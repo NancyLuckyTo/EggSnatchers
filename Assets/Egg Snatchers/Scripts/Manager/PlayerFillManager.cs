@@ -14,6 +14,24 @@ public class PlayerFillManager : NetworkBehaviour, IGameStateListener {
     [Header(" Actions ")]
     public static Action<ulong> onPlayerEmpty;
 
+    public override void OnNetworkSpawn() {
+        base.OnNetworkSpawn();
+        EggManager.onEggSpawned += EggSpawnedCallback;
+    }
+
+    public override void OnNetworkDespawn() {
+        base.OnNetworkDespawn();
+        EggManager.onEggSpawned -= EggSpawnedCallback;
+    }
+
+    private void EggSpawnedCallback() {
+        if (!IsServer) {
+            return;
+        }
+
+        StartUpdatingPlayers();
+    }
+
     void Update() {
         if (!canUpdatePlayers) {
             return;
@@ -56,13 +74,8 @@ public class PlayerFillManager : NetworkBehaviour, IGameStateListener {
 
     public void GameStateChangedCallback(GameState gameState) {
         if (gameState != GameState.Game) {
-            return;
+            canUpdatePlayers = false;
+            playerFills = null;
         }
-
-        if (!IsServer) {
-            return;
-        }
-
-        StartUpdatingPlayers();
     }
 }

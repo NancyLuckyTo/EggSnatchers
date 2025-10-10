@@ -22,6 +22,8 @@ public class PlayerDetection : NetworkBehaviour {
 
     void Start() {
         canStealEgg = true;
+        SetIsHoldingEggsRpc(false);
+
         playerController = GetComponent<PlayerController>();
         playerRenderer = GetComponent<PlayerRenderer>();
     }
@@ -115,7 +117,7 @@ public class PlayerDetection : NetworkBehaviour {
     /// 丢失蛋后进入1秒冷却时间，防止立即重新偷取
     /// </summary>
     private void LoseEgg() {
-        IsHoldingEgg = false;
+        SetIsHoldingEggsRpc(false);
         canStealEgg = false;
 
         StartCoroutine(LoseEggCoroutine());
@@ -131,7 +133,12 @@ public class PlayerDetection : NetworkBehaviour {
         egg.transform.SetParent(transform);
         egg.transform.localPosition = Vector3.up * 3.5f;
 
-        IsHoldingEgg = true;
+        SetIsHoldingEggsRpc(true);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SetIsHoldingEggsRpc(bool value) {
+        IsHoldingEgg = value;
     }
 
     public bool CanGoThere(Vector3 targetPosition, out Collider firstCollider) {

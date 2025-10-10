@@ -21,7 +21,6 @@ public class PowerupManager : NetworkBehaviour, IGameStateListener {
     }
 
     private void StartSpawningPowerups() {
-        Debug.Log("Me?");
         StartCoroutine(SpawnPowerupsCoroutine());
     }
 
