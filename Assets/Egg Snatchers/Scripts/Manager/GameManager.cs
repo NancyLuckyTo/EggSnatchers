@@ -8,8 +8,10 @@ public enum GameState { Waiting, Game, Win, Lose }
 
 public class GameManager : NetworkBehaviour {
     public static GameManager instance;
-
     public GameState gameState;
+
+    [Header(" Elements ")]
+    [SerializeField] private NetworkObject playerPrefab;
 
     private void Start() {
         SetGameState(GameState.Waiting);
@@ -20,30 +22,32 @@ public class GameManager : NetworkBehaviour {
             Destroy(gameObject);
         }
 
-        // 监听事件：每当有新客户端连接时触发回调
-        // 网络生命周期：在Start中注册，确保网络管理器已初始化
-        NetworkManager.OnClientConnectedCallback += ClientConnectedCallback;
-
         PlayerFillManager.onPlayerEmpty += PlayerEmptyCallback;
+    }
+
+    public override void OnNetworkSpawn() {
+        base.OnNetworkSpawn();
+
+        if (!IsServer) {
+            return;
+        }
+
+        Invoke("Initialize", Time.deltaTime * 3);
+    }
+
+    private void Initialize() {
+        foreach (KeyValuePair<ulong, NetworkClient> kvp in NetworkManager.Singleton.ConnectedClients) {
+            NetworkObject player = Instantiate(playerPrefab);
+            player.SpawnAsPlayerObject(kvp.Key);
+        }
+
+        StartGameRpc();
     }
 
     public override void OnNetworkDespawn() {
         base.OnNetworkDespawn();
 
-        NetworkManager.OnClientConnectedCallback -= ClientConnectedCallback;
         PlayerFillManager.onPlayerEmpty -= PlayerEmptyCallback;
-    }
-
-    private void ClientConnectedCallback(ulong clientId) {
-        if (!IsServer) {
-            return;
-        }
-
-        if (NetworkManager.Singleton.ConnectedClients.Count < 2) {
-            return;
-        }
-
-        StartGameRpc();
     }
 
     [Rpc(SendTo.Everyone)]

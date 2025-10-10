@@ -826,6 +826,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   ShowTopMostFoldoutHeaderGroup: 1
   gameState: 0
+  playerPrefab: {fileID: -1350376443313245632, guid: 344976d5e89594193a7f440140b43f09, type: 3}
 --- !u!1 &172578571
 GameObject:
   m_ObjectHideFlags: 0

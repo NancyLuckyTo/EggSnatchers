@@ -2,28 +2,28 @@ using UnityEngine;
 using Unity.Netcode;
 using System.Collections.Generic;
 
-public class PlayerPlacer : NetworkBehaviour {
+public class PlayerPlacer : NetworkBehaviour, IGameStateListener {
     [Header(" Elements ")]
     [SerializeField] private Transform[] spawnPositions;
     List<Transform> potentialSpawnPositions;
 
-    void Start() {
-        potentialSpawnPositions = new List<Transform>(spawnPositions);
+    public void GameStateChangedCallback(GameState gameState) {
+        if (gameState != GameState.Game) {
+            return;
+        }
 
-        NetworkManager.OnClientConnectedCallback += ClientConnectedCallback;
-    }
-
-    public override void OnNetworkDespawn() {
-        base.OnNetworkDespawn();
-
-        NetworkManager.OnClientConnectedCallback -= ClientConnectedCallback;
-    }
-
-    private void ClientConnectedCallback(ulong clientId) {
         if (!IsServer) {
             return;
         }
 
+        potentialSpawnPositions = new List<Transform>(spawnPositions);
+
+        foreach (KeyValuePair<ulong, NetworkClient> kvp in NetworkManager.Singleton.ConnectedClients) {
+            PlacePlayer(kvp.Key);
+        }
+    }
+
+    private void PlacePlayer(ulong clientId) {
         int positionIndex = Random.Range(0, potentialSpawnPositions.Count);
         Vector3 spawnPosition = potentialSpawnPositions[positionIndex].position;
         // 防止多个玩家出生在同一个位置
