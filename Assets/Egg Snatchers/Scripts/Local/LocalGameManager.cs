@@ -11,13 +11,15 @@ public class LocalGameManager : MonoBehaviour {
     private LocalGameState localGameState;
 
     private void Awake() {
-        SetGameState(LocalGameState.Menu);
-
         if (instance == null) {
             instance = this;
         } else {
             Destroy(gameObject);
         }
+    }
+
+    private void Start() {
+        SetGameState(LocalGameState.Menu);
     }
 
     public void SetGameState(LocalGameState localGameState) {
@@ -44,6 +46,15 @@ public class LocalGameManager : MonoBehaviour {
     public void BackFromWaitingCallback() {
         SetGameState(LocalGameState.Menu);
         NetworkManager.Singleton.Shutdown();
+    }
+
+    public void JoinButtonCallback() {
+        SetGameState(LocalGameState.Scanning);
+
+    }
+
+    public void BackFromNetworkScanCallback() {
+        SetGameState(LocalGameState.Menu);
     }
 }
 
