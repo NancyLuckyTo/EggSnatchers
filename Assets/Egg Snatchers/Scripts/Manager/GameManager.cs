@@ -13,8 +13,11 @@ public class GameManager : NetworkBehaviour {
     [Header(" Elements ")]
     [SerializeField] private NetworkObject playerPrefab;
 
-    private void Start() {
-        SetGameState(GameState.Waiting);
+    [Header(" Settings ")]
+    private int playerSpawnedCount;
+
+    private void Awake() {
+        gameState = GameState.Waiting;
 
         if (instance == null) {
             instance = this;
@@ -22,6 +25,22 @@ public class GameManager : NetworkBehaviour {
             Destroy(gameObject);
         }
 
+        PlayerController.onSpawned += PlayerSpawnedCallback;
+    }
+
+    private void PlayerSpawnedCallback() {
+        if (!IsServer) {
+            return;
+        }
+
+        playerSpawnedCount++;
+
+        if (playerSpawnedCount >= 2) {
+            Invoke("StartGameRpc", Time.deltaTime * 3);
+        }
+    }
+
+    private void Start() {
         PlayerFillManager.onPlayerEmpty += PlayerEmptyCallback;
     }
 
@@ -40,14 +59,13 @@ public class GameManager : NetworkBehaviour {
             NetworkObject player = Instantiate(playerPrefab);
             player.SpawnAsPlayerObject(kvp.Key);
         }
-
-        StartGameRpc();
     }
 
     public override void OnNetworkDespawn() {
         base.OnNetworkDespawn();
 
         PlayerFillManager.onPlayerEmpty -= PlayerEmptyCallback;
+        PlayerController.onSpawned -= PlayerSpawnedCallback;
     }
 
     [Rpc(SendTo.Everyone)]
@@ -90,8 +108,6 @@ public class GameManager : NetworkBehaviour {
         foreach (IGameStateListener gameStateListener in gameStateListeners) {
             gameStateListener.GameStateChangedCallback(gameState);
         }
-
-        Debug.Log("New Game State: " + gameState);
     }
 
     public bool IsGameState() {
