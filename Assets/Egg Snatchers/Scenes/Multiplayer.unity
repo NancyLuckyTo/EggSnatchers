@@ -7569,6 +7569,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraManager
   ShowTopMostFoldoutHeaderGroup: 1
   targetGroup: {fileID: 495447992}
+  cinemachineCamera: {fileID: 346898579}
 --- !u!114 &1646657416
 MonoBehaviour:
   m_ObjectHideFlags: 0

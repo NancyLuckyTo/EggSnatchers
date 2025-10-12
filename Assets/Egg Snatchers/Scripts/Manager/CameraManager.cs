@@ -2,10 +2,12 @@ using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using Unity.Netcode;
+using System;
 
 public class CameraManager : NetworkBehaviour, IGameStateListener {
     [Header(" Elements ")]
     [SerializeField] private CinemachineTargetGroup targetGroup;
+    [SerializeField] private CinemachineCamera cinemachineCamera;
 
     private List<PlayerController> playerControllers = new List<PlayerController>();
 
@@ -32,6 +34,10 @@ public class CameraManager : NetworkBehaviour, IGameStateListener {
     }
 
     public void GameStateChangedCallback(GameState gameState) {
+        if (gameState == GameState.Win || gameState == GameState.Lose) {
+            StartFinalZoom();
+        }
+
         if (!IsServer) {
             return;
         }
@@ -44,5 +50,19 @@ public class CameraManager : NetworkBehaviour, IGameStateListener {
     private void Initialize() {
         StorePlayersRpc();
         UpdateCameraTargetGroupRpc();
+    }
+
+    private void StartFinalZoom() {
+        int playerIndex = targetGroup.Targets[0].Weight == 10 ? 1 : 0;
+
+        LeanTween.value(0, 1, 2).setOnUpdate((value) => UpdateCameraZoom(value, playerIndex));
+    }
+
+    private void UpdateCameraZoom(float weight, int playerIndex) {
+        targetGroup.Targets[playerIndex].Weight = 1 - weight;
+
+        if (cinemachineCamera != null) {
+            cinemachineCamera.Lens.OrthographicSize = Mathf.Lerp(7, 4, weight);
+        }
     }
 }
