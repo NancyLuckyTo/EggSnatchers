@@ -1,12 +1,13 @@
 using UnityEngine;
 using Unity.Netcode;
+using System;
 
 /// <summary>
 /// [RequireComponent]：确保该脚本所在的 GameObject 必须有 PlayerController 组件；
 /// 职责单一：只负责动画，不处理游戏逻辑；
 /// </summary>
 [RequireComponent(typeof(PlayerController))]
-public class PlayerAnimator : NetworkBehaviour {
+public class PlayerAnimator : NetworkBehaviour, IGameStateListener {
     [Header(" Components ")]
     private PlayerController playerController;
 
@@ -60,5 +61,23 @@ public class PlayerAnimator : NetworkBehaviour {
 
     private void Land() {
         animator.Play("Land");
+    }
+
+    private void Win() {
+        animator.transform.rotation = Quaternion.Euler(0, 180, 0);
+        animator.Play("Win");
+    }
+
+    private void Lose() {
+        animator.transform.rotation = Quaternion.Euler(0, 180, 0);
+        animator.Play("Lose");
+    }
+
+    public void GameStateChangedCallback(GameState gameState) {
+        if (gameState == GameState.Lose) {
+            Lose();
+        } else if (gameState == GameState.Win) {
+            Win();
+        }
     }
 }
