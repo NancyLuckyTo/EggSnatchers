@@ -5346,7 +5346,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1052905186
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8438,7 +8438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFillManager
   ShowTopMostFoldoutHeaderGroup: 1
-  fillStep: 0.0001
+  fillStep: 0.0002
 --- !u!1001 &1705983704
 PrefabInstance:
   m_ObjectHideFlags: 0
