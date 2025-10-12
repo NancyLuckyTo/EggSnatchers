@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
+using UnityEngine.SceneManagement;
 
 // 游戏状态枚举
 public enum GameState { Waiting, Game, Win, Lose }
@@ -90,6 +91,11 @@ public class GameManager : NetworkBehaviour {
         } else {
             SetGameState(GameState.Win);
         }
+    }
+
+    public void ContinueButtonCallback() {
+        NetworkManager.Singleton.Shutdown();
+        SceneManager.LoadScene(0);
     }
 
     public void SetGameState(GameState gameState) {
